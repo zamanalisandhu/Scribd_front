@@ -34,5 +34,9 @@ npm run serve        # http://localhost:5500
 
 ## Hosting
 
-Upload the contents of `dist/` to any static host (GitHub Pages, Cloudflare Pages, Vercel, cPanel).
+**Vercel:** import this repo; `vercel.json` already sets the build (`node ui-build/sync_frontend.js`,
+output `dist`). In Project Settings > Environment Variables add `BACKEND_URL` (the backend API address)
+and, once you have a domain, `SITE_URL`. Redeploy after changing them.
+
+**Other static hosts** (GitHub Pages, Cloudflare Pages, cPanel): build `dist/` and upload its contents.
 On the backend, set `FRONTEND_ORIGIN` to this site's address so the API accepts its requests.

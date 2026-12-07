@@ -7,7 +7,9 @@ const path = require('path');
 
 const src = path.resolve(__dirname, '../site');
 const dst = path.resolve(__dirname, '../dist');
-const siteUrl = (process.env.SITE_URL || '').replace(/\/+$/, '');
+// On Vercel, SITE_URL falls back to the project's production address.
+const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
+const siteUrl = (process.env.SITE_URL || vercelUrl).replace(/\/+$/, '');
 const backendUrl = (process.env.BACKEND_URL || '').replace(/\/+$/, '');
 
 fs.rmSync(dst, { recursive: true, force: true });

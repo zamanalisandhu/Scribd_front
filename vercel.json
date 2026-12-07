@@ -1,7 +1,8 @@
 {
   "framework": null,
-  "buildCommand": null,
-  "outputDirectory": ".",
+  "installCommand": "echo no install needed",
+  "buildCommand": "node ui-build/sync_frontend.js",
+  "outputDirectory": "dist",
   "headers": [
     {
       "source": "/assets/(.*)",
