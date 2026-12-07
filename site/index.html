@@ -1324,6 +1324,11 @@
             if (m.includes('scribd_unreachable')) {
                 return ["Can't reach Scribd", 'The server could not connect to Scribd right now. Check the internet connection (or try a VPN) and try again in a few minutes.'];
             }
+            if (m.includes('too_large_for_pdf')) {
+                const nums = (rawMessage || '').match(/(\d+) pages.*?(\d+) pages/);
+                const detail = nums ? `This document has ${nums[1]} pages; the free server can make PDFs of up to ${nums[2]} pages.` : 'This document is too large to make into a PDF on the free server.';
+                return ['Too large for PDF', `${detail} Please download it as DOCX or TXT instead, which work for any size.`];
+            }
             if (m.includes('render_failed')) {
                 return ['Could not build the PDF', 'The PDF could not be created with its text right now. Please try again in a minute, or download it as DOCX or TXT.'];
             }
