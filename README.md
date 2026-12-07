@@ -1,0 +1,38 @@
+# Scribd Downloader – Frontend
+
+The website (static HTML/CSS/JS). It talks to the separate backend API (`Scribd-DL` repo).
+
+```
+site/       source pages (edit these)
+ui-build/   build tools: Tailwind CSS, icon subset, asset hashing, dist builder, local server
+dist/       generated, ready-to-host site (not committed)
+```
+
+## Build
+
+```bash
+cd ui-build
+npm install
+SITE_URL=https://yourdomain.com BACKEND_URL=https://api.yourdomain.com npm run build
+```
+
+- `SITE_URL`: public address of this site (canonical, Open Graph, sitemap links). Empty = relative links.
+- `BACKEND_URL`: address of the backend API. Empty = same host.
+
+`npm run build` rebuilds the CSS and icons, versions the assets and writes `dist/`.
+To only refresh `dist/` after an address change: `npm run dist`.
+
+## Run locally
+
+Start the backend on `http://localhost:8080`, then:
+
+```bash
+cd ui-build
+BACKEND_URL=http://localhost:8080 npm run dist
+npm run serve        # http://localhost:5500
+```
+
+## Hosting
+
+Upload the contents of `dist/` to any static host (GitHub Pages, Cloudflare Pages, Vercel, cPanel).
+On the backend, set `FRONTEND_ORIGIN` to this site's address so the API accepts its requests.
