@@ -1324,6 +1324,9 @@
             if (m.includes('scribd_unreachable')) {
                 return ["Can't reach Scribd", 'The server could not connect to Scribd right now. Check the internet connection (or try a VPN) and try again in a few minutes.'];
             }
+            if (m.includes('render_failed')) {
+                return ['Could not build the PDF', 'The PDF could not be created with its text right now. Please try again in a minute, or download it as DOCX or TXT.'];
+            }
             if (status === 429 || m.includes('rate_limited')) {
                 return ['Too many requests', 'You have made a lot of requests in a short time. Please wait a few minutes and try again.'];
             }
