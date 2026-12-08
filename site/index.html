@@ -1566,6 +1566,9 @@
                 let apiUrl = API_BASE + '/api/scribd?url=' + encodeURIComponent(rawUrl);
                 if (cookieVal) {
                     apiUrl += '&cookie=' + encodeURIComponent(cookieVal);
+                } else {
+                    // Lets the server start building the file now, so it is (partly) ready when Download is clicked.
+                    apiUrl += '&prepare=' + selectedFormat.toLowerCase();
                 }
 
                 const apiRes = await fetchWithWakeup(apiUrl, (n) => {
