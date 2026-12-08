@@ -401,38 +401,6 @@
                             </button>
                         </div>
 
-                        <!-- Human check: one click, finishes by itself in 5 s (also wakes the server), then hides -->
-                        <style>
-                            .hc-wrap{transition:opacity .4s ease,max-height .45s ease,margin .45s ease;max-height:140px;overflow:hidden}
-                            .hc-wrap.hc-gone{opacity:0;max-height:0;margin:0}
-                            .hc-card{width:304px;max-width:100%;height:78px;background:#f9f9f9;border:1px solid #d3d3d3;border-radius:3px;box-shadow:0 0 4px 1px rgba(0,0,0,.08);display:flex;align-items:center;padding:0 10px 0 12px;font-family:Roboto,Arial,sans-serif;color:#000;user-select:none}
-                            .hc-card.hc-err{border-color:#d93025}
-                            .hc-box{width:28px;height:28px;flex:0 0 28px;background:#fff;border:2px solid #c1c1c1;border-radius:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .2s}
-                            .hc-box:hover{border-color:#b2b2b2;box-shadow:inset 0 1px 1px rgba(0,0,0,.08)}
-                            .hc-box.hc-spinning{border:none;background:transparent;cursor:default}
-                            .hc-box.hc-ok{border:none;background:transparent;cursor:default}
-                            .hc-spin{width:28px;height:28px;border-radius:50%;border:3px solid #e0e8f5;border-top-color:#4a90e2;animation:hcspin .8s linear infinite}
-                            @keyframes hcspin{to{transform:rotate(360deg)}}
-                            .hc-tick path{stroke-dasharray:30;stroke-dashoffset:30;animation:hctick .35s ease forwards}
-                            @keyframes hctick{to{stroke-dashoffset:0}}
-                            .hc-label{margin-left:12px;font-size:14px;line-height:17px;color:#282727}
-                            .hc-brand{margin-left:auto;display:flex;flex-direction:column;align-items:center;text-align:center;width:64px}
-                            .hc-brand span{font-size:10px;color:#555;margin-top:2px}
-                            .hc-brand small{font-size:8px;color:#555}
-                            .hc-msg{font-size:12px;color:#d93025;margin:0 0 4px 2px;min-height:0}
-                        </style>
-                        <div id="humanCheck" class="hc-wrap">
-                            <div id="humanCheckNote" class="hc-msg" aria-live="polite"></div>
-                            <div id="humanCheckCard" class="hc-card">
-                                <div id="humanCheckBox" class="hc-box" role="checkbox" tabindex="0" aria-checked="false" aria-labelledby="humanCheckText"></div>
-                                <span id="humanCheckText" class="hc-label">I'm not a robot</span>
-                                <div class="hc-brand" aria-hidden="true">
-                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z" fill="#4a90e2"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                    <span>SecureCheck</span>
-                                    <small>Privacy - Terms</small>
-                                </div>
-                            </div>
-                        </div>
                     </form>
 
                     <!-- Quick Try Examples -->
@@ -1546,58 +1514,9 @@
 
         // Form Submit Handler (fetches real Scribd metadata from the backend)
         let submitInFlight = false;
-        // Human check: a click starts a 5 s check (it also wakes the backend if it was asleep),
-        // then the box hides. Passed once per browser tab session.
-        const HUMAN_KEY = 'scribddl_human_ok';
-        const humanCheck = document.getElementById('humanCheck');
-        const humanCard = document.getElementById('humanCheckCard');
-        const humanBox = document.getElementById('humanCheckBox');
-        const humanNote = document.getElementById('humanCheckNote');
-        const TICK_SVG = '<svg class="hc-tick" width="30" height="30" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" stroke="#00a651" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-        let humanState = sessionStorage.getItem(HUMAN_KEY) === '1' ? 'done' : 'idle';
-        if (humanState === 'done') humanCheck.classList.add('hidden');
-        async function wakeBackend(maxMs) {
-            const until = Date.now() + maxMs;
-            while (Date.now() < until) {
-                try {
-                    const r = await fetch(API_BASE + '/api/health', { cache: 'no-store' });
-                    if (r.ok) return true;
-                } catch (e) {}
-                await new Promise(r => setTimeout(r, 3000));
-            }
-            return false;
-        }
-        async function startHumanCheck() {
-            if (humanState !== 'idle') return;
-            humanState = 'checking';
-            humanNote.textContent = '';
-            humanCard.classList.remove('hc-err');
-            humanBox.classList.add('hc-spinning');
-            humanBox.innerHTML = '<div class="hc-spin"></div>';
-            // 5 s, or longer only if the server is still waking up (at most 90 s)
-            await Promise.all([new Promise(r => setTimeout(r, 5000)), wakeBackend(90000)]);
-            humanState = 'done';
-            sessionStorage.setItem(HUMAN_KEY, '1');
-            humanBox.classList.remove('hc-spinning');
-            humanBox.classList.add('hc-ok');
-            humanBox.setAttribute('aria-checked', 'true');
-            humanBox.innerHTML = TICK_SVG;
-            setTimeout(() => {
-                humanCheck.classList.add('hc-gone');
-                setTimeout(() => humanCheck.classList.add('hidden'), 500);
-            }, 900);
-        }
-        humanBox.addEventListener('click', startHumanCheck);
-        humanBox.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); startHumanCheck(); } });
-
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (submitInFlight) return;
-            if (humanState !== 'done') {
-                if (humanState === 'idle') { humanCard.classList.add('hc-err'); humanNote.textContent = 'Please verify that you are not a robot.'; }
-                humanCheck.scrollIntoView({ block: 'center', behavior: 'smooth' });
-                return;
-            }
             const rawUrl = normalizeScribdUrl(scribdUrlInput.value);
             updateUrlHint();
 
