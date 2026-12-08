@@ -185,7 +185,7 @@
     <!-- Apply saved/system dark mode before first paint (no white flash) -->
     <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
     <!-- Prebuilt Tailwind CSS (build: see scribd-downloader-java/ui-build) -->
-    <link rel="stylesheet" href="assets/app.css?v=86c60f01c3">
+    <link rel="stylesheet" href="assets/app.css?v=cfbb42656f">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -401,7 +401,16 @@
                             </button>
                         </div>
 
-
+                        <!-- Human check: one click, finishes by itself in a few seconds (also wakes the server) -->
+                        <div id="humanCheck" class="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/60 px-4 py-3 select-none transition">
+                            <button type="button" id="humanCheckBox" role="checkbox" aria-checked="false" aria-labelledby="humanCheckText"
+                                class="w-7 h-7 flex-shrink-0 rounded-md border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-950 flex items-center justify-center hover:border-brand-500 transition">
+                                <i data-lucide="loader-2" id="humanCheckSpin" class="w-4 h-4 text-brand-600 animate-spin hidden"></i>
+                                <i data-lucide="check" id="humanCheckTick" class="w-5 h-5 text-emerald-600 hidden"></i>
+                            </button>
+                            <span id="humanCheckText" class="text-sm font-medium text-slate-700 dark:text-slate-200">I'm not a robot</span>
+                            <span id="humanCheckNote" class="ml-auto text-xs text-slate-400 dark:text-slate-500">Click the box to verify</span>
+                        </div>
                     </form>
 
                     <!-- Quick Try Examples -->
@@ -1515,9 +1524,58 @@
 
         // Form Submit Handler (fetches real Scribd metadata from the backend)
         let submitInFlight = false;
+        // Human check: a click starts a short check (5-7 s) that also wakes the backend if it was asleep.
+        // Passed once per browser tab session.
+        const HUMAN_KEY = 'scribddl_human_ok';
+        const humanCheck = document.getElementById('humanCheck');
+        const humanBox = document.getElementById('humanCheckBox');
+        const humanSpin = document.getElementById('humanCheckSpin');
+        const humanTick = document.getElementById('humanCheckTick');
+        const humanNote = document.getElementById('humanCheckNote');
+        let humanState = sessionStorage.getItem(HUMAN_KEY) === '1' ? 'done' : 'idle';
+        function renderHumanCheck() {
+            humanSpin.classList.toggle('hidden', humanState !== 'checking');
+            humanTick.classList.toggle('hidden', humanState !== 'done');
+            humanBox.setAttribute('aria-checked', humanState === 'done' ? 'true' : 'false');
+            humanBox.classList.toggle('border-emerald-500', humanState === 'done');
+            humanCheck.classList.remove('ring-2', 'ring-rose-400');
+            if (humanState === 'done') humanNote.textContent = 'Verified';
+        }
+        async function wakeBackend(maxMs) {
+            const until = Date.now() + maxMs;
+            while (Date.now() < until) {
+                try {
+                    const r = await fetch(API_BASE + '/api/health', { cache: 'no-store' });
+                    if (r.ok) return true;
+                } catch (e) {}
+                await new Promise(r => setTimeout(r, 3000));
+            }
+            return false;
+        }
+        humanBox.addEventListener('click', async () => {
+            if (humanState !== 'idle') return;
+            humanState = 'checking';
+            humanNote.textContent = 'Verifying…';
+            renderHumanCheck();
+            const minWait = new Promise(r => setTimeout(r, 5000 + Math.random() * 2000));
+            const slowNote = setTimeout(() => { humanNote.textContent = 'Almost done…'; }, 7500);
+            await Promise.all([minWait, wakeBackend(90000)]);
+            clearTimeout(slowNote);
+            humanState = 'done';
+            sessionStorage.setItem(HUMAN_KEY, '1');
+            renderHumanCheck();
+        });
+        renderHumanCheck();
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (submitInFlight) return;
+            if (humanState !== 'done') {
+                humanCheck.classList.add('ring-2', 'ring-rose-400');
+                humanNote.textContent = humanState === 'checking' ? 'Verifying… one moment' : 'Please tick this box first';
+                humanCheck.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                return;
+            }
             const rawUrl = normalizeScribdUrl(scribdUrlInput.value);
             updateUrlHint();
 
