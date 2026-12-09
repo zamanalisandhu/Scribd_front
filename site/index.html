@@ -185,7 +185,7 @@
     <!-- Apply saved/system dark mode before first paint (no white flash) -->
     <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
     <!-- Prebuilt Tailwind CSS (build: see scribd-downloader-java/ui-build) -->
-    <link rel="stylesheet" href="assets/app.css?v=4fd74e25f6">
+    <link rel="stylesheet" href="assets/app.css?v=92966c78b4">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1963,6 +1963,29 @@
             clearBtn.classList.add('hidden');
             scribdUrlInput.focus();
         });
+    </script>
+    <!-- Back to top: shows after scrolling about one screen down -->
+    <button type="button" id="backToTop" aria-label="Back to top" title="Back to top"
+        class="fixed bottom-5 right-4 sm:bottom-8 sm:right-8 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-brand-600 hover:bg-brand-700 dark:bg-brand-500 dark:hover:bg-brand-600 text-white shadow-lg shadow-brand-600/30 flex items-center justify-center transition-all duration-300 opacity-0 translate-y-3 pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-300">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+    <script>
+        (function () {
+            const btn = document.getElementById('backToTop');
+            let shown = false;
+            function update() {
+                const show = window.scrollY > window.innerHeight * 0.8;
+                if (show === shown) return;
+                shown = show;
+                btn.classList.toggle('opacity-0', !show);
+                btn.classList.toggle('translate-y-3', !show);
+                btn.classList.toggle('pointer-events-none', !show);
+            }
+            window.addEventListener('scroll', update, { passive: true });
+            btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            if (window.lucide) lucide.createIcons();
+            update();
+        })();
     </script>
 </body>
 </html>
