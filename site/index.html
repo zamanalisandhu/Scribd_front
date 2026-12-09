@@ -1406,7 +1406,7 @@
                 err.status = s.status || 500;
                 throw err;
             }
-            return fetchReadyFile(rawUrl, format);
+            return { ready: true };
         }
 
         // Recent downloads (kept only in this browser)
@@ -1787,6 +1787,42 @@
                 let res = cookieVal
                     ? await fetchWithWakeup(downloadUrl, onWaking)
                     : await buildThenFetch(rawUrl, format, onWaking);
+                if (res && res.ready) {
+                    // The file is finished on the server: let the browser download it itself. Big files
+                    // (some books are 30 MB+) do not pass through page memory, the browser shows its own
+                    // progress, and its download manager can resume a dropped connection.
+                    if (pollInterval) clearInterval(pollInterval);
+                    setStage('finalize');
+                    const link = document.createElement('a');
+                    link.href = readyFileUrl(rawUrl, format);
+                    link.rel = 'noopener';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    if (pageCount) dlPagesProgress.innerText = `${pageCount} / ${pageCount} Pages`;
+                    setStage('done');
+                    setBar(100, 'check-circle', `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Download started, check your Downloads</span>`, false);
+                    dlEtaText.innerText = `Took ${formatDuration((Date.now() - started) / 1000)}`;
+                    dlLargeNote.classList.add('hidden');
+                    addRecent({
+                        docId: docId,
+                        url: rawUrl,
+                        title: currentScribdDoc ? currentScribdDoc.title : rawUrl,
+                        format: format,
+                        pages: pageCount,
+                        thumb: currentScribdDoc ? currentScribdDoc.thumbnailUrl : '',
+                        ts: Date.now()
+                    });
+                    btnElement.innerHTML = `<i data-lucide="check" class="w-4 h-4 inline mr-1.5 text-emerald-300"></i> <span>Download started!</span>`;
+                    lucide.createIcons();
+                    setTimeout(() => {
+                        btnElement.disabled = false;
+                        btnElement.innerHTML = originalHtml;
+                        lucide.createIcons();
+                    }, 4000);
+                    return;
+                }
                 if (!res.ok) {
                     let text = '';
                     try { text = await res.text(); } catch (e) {}
