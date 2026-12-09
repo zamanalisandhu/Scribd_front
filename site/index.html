@@ -1363,6 +1363,52 @@
             }
         }
 
+        // Builds the file in the background on the server and fetches it once it is ready.
+        // One request held open for minutes with no data gets cut somewhere on the way (mobile
+        // networks, routers, proxies); short status checks every few seconds do not.
+        const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+        function readyFileUrl(rawUrl, format) {
+            return `${API_BASE}/api/download?url=${encodeURIComponent(rawUrl)}&format=${format}&via=build`;
+        }
+        async function fetchReadyFile(rawUrl, format) {
+            for (let i = 0; ; i++) {
+                try {
+                    return await fetch(readyFileUrl(rawUrl, format));
+                } catch (err) {
+                    if (i >= 3) throw err;
+                    await sleep(2000);
+                }
+            }
+        }
+        async function buildThenFetch(rawUrl, format, onWaking) {
+            const q = `url=${encodeURIComponent(rawUrl)}&format=${format}`;
+            const buildUrl = (start) => `${API_BASE}/api/build?${q}${start ? '&start=1' : ''}`;
+            let r = await fetchWithWakeup(buildUrl(true), onWaking);
+            // An older server without /api/build: download in one request as before.
+            if (r.status === 404) return fetchWithWakeup(`${API_BASE}/api/download?${q}`, onWaking);
+            if (!r.ok) return r;
+            let s = await r.json();
+            let netFails = 0;
+            while (s.state === 'started' || s.state === 'running' || s.state === 'missing') {
+                await sleep(2500);
+                try {
+                    // "missing": the server restarted and lost the build, so it is started again.
+                    r = await fetch(buildUrl(s.state === 'missing'), { cache: 'no-store' });
+                    if (!r.ok) return r;
+                    s = await r.json();
+                    netFails = 0;
+                } catch (err) {
+                    if (++netFails > 60) throw err; // about 2.5 minutes without the server
+                }
+            }
+            if (s.state === 'failed') {
+                const err = new Error(s.error || 'Document download failed');
+                err.status = s.status || 500;
+                throw err;
+            }
+            return fetchReadyFile(rawUrl, format);
+        }
+
         // Recent downloads (kept only in this browser)
         const RECENT_KEY = 'scribddl_recent_v1';
         const recentSection = document.getElementById('recentSection');
@@ -1736,7 +1782,11 @@
                 if (cookieVal) {
                     downloadUrl += `&cookie=${encodeURIComponent(cookieVal)}`;
                 }
-                const res = await fetchWithWakeup(downloadUrl, (n) => setBar(3, 'loader-2', `Server is waking up, please wait… (${n * 8}s)`));
+                const onWaking = (n) => setBar(3, 'loader-2', `Server is waking up, please wait… (${n * 8}s)`);
+                // With a Scribd cookie the server downloads directly in one request; otherwise it builds in the background.
+                let res = cookieVal
+                    ? await fetchWithWakeup(downloadUrl, onWaking)
+                    : await buildThenFetch(rawUrl, format, onWaking);
                 if (!res.ok) {
                     let text = '';
                     try { text = await res.text(); } catch (e) {}
@@ -1748,7 +1798,16 @@
                 setStage('finalize');
                 setBar(99, 'loader-2', 'Saving file…');
 
-                const blob = await res.blob();
+                let blob;
+                try {
+                    blob = await res.blob();
+                } catch (err) {
+                    // The connection dropped while the file was coming in: it is finished on the server, so fetch it again.
+                    if (cookieVal) throw err;
+                    res = await fetchReadyFile(rawUrl, format);
+                    if (!res.ok) throw err;
+                    blob = await res.blob();
+                }
                 const blobUrl = URL.createObjectURL(blob);
                 const safeName = (currentScribdDoc && currentScribdDoc.safeTitle) ? currentScribdDoc.safeTitle : 'Scribd_Document';
                 const a = document.createElement('a');
