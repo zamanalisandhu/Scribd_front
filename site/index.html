@@ -185,7 +185,7 @@
     <!-- Apply saved/system dark mode before first paint (no white flash) -->
     <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
     <!-- Prebuilt Tailwind CSS (build: see scribd-downloader-java/ui-build) -->
-    <link rel="stylesheet" href="assets/app.css?v=92966c78b4">
+    <link rel="stylesheet" href="assets/app.css?v=f7b790b62b">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -543,6 +543,13 @@
                                         <i data-lucide="info" class="w-3.5 h-3.5 flex-shrink-0 mt-px"></i>
                                         <span>Large document: this can take 1–3 minutes. Please keep this tab open.</span>
                                     </p>
+                                    <div id="dlWaitNote" class="hidden rounded-lg border border-sky-200 dark:border-sky-900/60 bg-sky-50 dark:bg-sky-950/40 px-3 py-2.5 flex items-start gap-2" role="status">
+                                        <i data-lucide="hourglass" class="w-4 h-4 flex-shrink-0 mt-0.5 text-sky-600 dark:text-sky-400"></i>
+                                        <div class="text-[12px] leading-relaxed text-sky-900 dark:text-sky-200">
+                                            <p class="font-semibold">Hang tight, your file is on its way.</p>
+                                            <p class="mt-0.5 text-sky-800/90 dark:text-sky-300/90">ScribdDL is a free tool running on a shared server, so it slows down when many people download at once. We build the real document page by page, not screenshots, so it's worth the wait. Please keep this tab open.</p>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1116,7 +1123,7 @@
     </footer>
 
     <!-- Icons used on this page (subset of Lucide, MIT) -->
-    <script src="assets/icons.js?v=a8a61b146d"></script>
+    <script src="assets/icons.js?v=31bd2ba760"></script>
     <!-- Interactive Scripts -->
     <script>
         // Backend address. Empty = the same server that serves this page (the normal setup).
@@ -1728,6 +1735,12 @@
             const dlPagesProgress = document.getElementById('dlPagesProgress');
             const dlEtaText = document.getElementById('dlEtaText');
             const dlLargeNote = document.getElementById('dlLargeNote');
+            const dlWaitNote = document.getElementById('dlWaitNote');
+            // Explains a slow download (busy free server) so people wait instead of leaving.
+            const showWaitNote = (on) => {
+                dlWaitNote.classList.toggle('hidden', !on);
+                if (on) dlLargeNote.classList.add('hidden'); // the wait note says the same and more
+            };
 
             const setBar = (pct, icon, html, spin = true) => {
                 dlProgressBar.style.width = `${pct}%`;
@@ -1739,6 +1752,8 @@
 
             dlProgressSection.classList.remove('hidden');
             dlLargeNote.classList.toggle('hidden', pageCount < 40 || format !== 'pdf');
+            showWaitNote(false);
+            const waitNoteTimer = setTimeout(() => showWaitNote(true), 20000);
             dlPagesProgress.innerText = pageCount ? `0 / ${pageCount} Pages` : '';
             dlEtaText.innerText = 'Estimating time…';
             setStage('prepare');
@@ -1757,6 +1772,16 @@
                         if (!pRes.ok) return;
                         const pData = await pRes.json();
                         if (!pData || pData.percent === undefined || pData.status === 'idle') return;
+                        if (pData.status === 'queued') {
+                            // Waiting behind other downloads: rough wait from the line ahead and this file's pages.
+                            showWaitNote(true);
+                            const m = /(\d+)\s+downloads?\s+ahead/i.exec(pData.message || '');
+                            const ahead = m ? parseInt(m[1], 10) : 0;
+                            const waitSec = (ahead + 1) * 150 + Math.max(30, (pageCount || 30) * 3);
+                            setBar(Math.max(lastPercent, 2), 'loader-2', escapeHtml(pData.message || 'Waiting in line…'));
+                            dlEtaText.innerText = `about ${formatDuration(waitSec)} in total`;
+                            return;
+                        }
                         const pct = Math.max(lastPercent, Math.min(99, pData.percent));
                         lastPercent = pct;
                         setBar(pct, 'loader-2', escapeHtml(pData.message || 'Processing…'));
@@ -1805,6 +1830,7 @@
                     setBar(100, 'check-circle', `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Download started, check your Downloads</span>`, false);
                     dlEtaText.innerText = `Took ${formatDuration((Date.now() - started) / 1000)}`;
                     dlLargeNote.classList.add('hidden');
+                    clearTimeout(waitNoteTimer); showWaitNote(false);
                     addRecent({
                         docId: docId,
                         url: rawUrl,
@@ -1868,6 +1894,7 @@
                 setBar(100, 'check-circle', `<span class="text-emerald-600 dark:text-emerald-400 font-bold">Saved: ${escapeHtml(fileName)}</span>`, false);
                 dlEtaText.innerText = `Took ${formatDuration((Date.now() - started) / 1000)}`;
                 dlLargeNote.classList.add('hidden');
+                clearTimeout(waitNoteTimer); showWaitNote(false);
 
                 addRecent({
                     docId: docId,
@@ -1899,6 +1926,7 @@
                 dlStatusText.innerHTML = `<i data-lucide="x-circle" class="w-3.5 h-3.5 inline mr-1 text-rose-500"></i> <span class="text-rose-600 dark:text-rose-400">Download failed</span>`;
                 dlEtaText.innerText = '';
                 dlLargeNote.classList.add('hidden');
+                clearTimeout(waitNoteTimer); showWaitNote(false);
                 showError(title + ':', msg);
                 btnElement.disabled = false;
                 btnElement.innerHTML = originalHtml;
