@@ -30,7 +30,7 @@ if (missing.length) {
   process.exit(1);
 }
 
-const js = `/* Lucide icons subset (ISC License, https://lucide.dev) generated for ScribdDL. */
+const js = `/* Lucide icons subset (ISC License, https://lucide.dev) generated for ScribeDownloader. */
 (function () {
   var I = ${JSON.stringify(out)};
   var NS = 'http://www.w3.org/2000/svg';
