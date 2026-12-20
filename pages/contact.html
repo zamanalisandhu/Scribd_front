@@ -1,0 +1,23 @@
+<!--{
+  "title": "Contact | ScribeDownloader",
+  "description": "Contact ScribeDownloader: report a problem with a download, ask a question or send a suggestion.",
+  "badge": "Contact",
+  "heading": "Contact *Us*",
+  "lead": "Report a download problem, ask a question or send a suggestion."
+}-->
+<p>If a download failed, include the Scribd link and the format you chose. To report copyright infringement, please use the <a href="dmca.html">DMCA page</a> instead.</p>
+<form action="https://formspree.io/f/moewkejj" method="POST">
+<input type="hidden" name="_subject" value="ScribeDownloader: contact message">
+<input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="name">Your name <span class="hint">(optional)</span></label>
+<input type="text" id="name" name="name" autocomplete="name" maxlength="100">
+<label for="email">Your email <span class="hint">(so we can reply)</span></label>
+<input type="email" id="email" name="email" autocomplete="email" required>
+<label for="topic">Topic</label>
+<select id="topic" name="topic"><option>Download problem</option><option>Question</option><option>Suggestion</option><option>Other</option></select>
+<label for="message">Message</label>
+<textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
+<button type="submit">Send message</button>
+</form>
+<p class="form-status" role="status"></p>
+<p class="hint">Your message is delivered by Formspree. See the <a href="privacy.html">Privacy Policy</a>.</p>

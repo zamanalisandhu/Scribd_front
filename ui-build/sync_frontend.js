@@ -4,6 +4,7 @@
 //                (empty = same host, e.g. behind a reverse proxy that forwards /api)
 const fs = require('fs');
 const path = require('path');
+const { buildPages } = require('./pages');
 
 const src = path.resolve(__dirname, '../site');
 const dst = path.resolve(__dirname, '../dist');
@@ -14,6 +15,9 @@ const backendUrl = (process.env.BACKEND_URL || '').replace(/\/+$/, '');
 
 fs.rmSync(dst, { recursive: true, force: true });
 fs.cpSync(src, dst, { recursive: true });
+for (const [name, html] of Object.entries(buildPages(fs.readFileSync(path.join(src, 'index.html'), 'utf8')))) {
+  fs.writeFileSync(path.join(dst, name), html);
+}
 
 for (const name of fs.readdirSync(dst).filter((f) => /\.(html|txt|xml)$/.test(f))) {
   const file = path.join(dst, name);

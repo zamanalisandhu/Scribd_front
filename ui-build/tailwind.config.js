@@ -1,6 +1,6 @@
 /** Same theme the page used with the Tailwind CDN, now compiled ahead of time. */
 module.exports = {
-  content: ['../site/*.html'],
+  content: ['../site/*.html', '../pages/*.html', './pages.js'],
   darkMode: 'class',
   theme: {
     extend: {

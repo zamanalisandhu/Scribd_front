@@ -1,3 +1,28 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Text and forms on the pages built from ../pages (see pages.js) */
+@layer components {
+  .page-body > :first-child { @apply mt-0; }
+  .page-body > :last-child { @apply mb-0; }
+  .page-body h2 { @apply text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-9 mb-3; }
+  .page-body h3 { @apply font-bold text-base text-slate-900 dark:text-white mb-1.5; }
+  .page-body p, .page-body li { @apply text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed; }
+  .page-body p { @apply mb-3; }
+  .page-body .grid p { @apply text-sm mb-0; }
+  .page-body ul { @apply list-disc pl-5 space-y-2; }
+  .page-body a { @apply font-semibold text-brand-600 dark:text-brand-400 hover:underline; }
+  .page-body form { @apply mt-6; }
+  .page-body label { @apply block text-sm font-semibold text-slate-700 dark:text-slate-300 mt-5 mb-1.5; }
+  .page-body label.check { @apply flex items-start gap-3 font-normal leading-relaxed; }
+  .page-body label.check input { @apply w-4 h-4 mt-1 shrink-0 accent-brand-600; }
+  .page-body .hint { @apply text-xs sm:text-sm font-normal text-slate-500 dark:text-slate-400; }
+  .page-body p.hint { @apply mt-5; }
+  .page-body input[type=text], .page-body input[type=email], .page-body select, .page-body textarea {
+    @apply w-full px-4 py-3 bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl text-base text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition;
+  }
+  .page-body button { @apply mt-6 w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-brand-500/30 transition disabled:opacity-60; }
+  .page-body .trap { @apply absolute w-px; left: -9999px; }
+  .page-body .form-status { @apply font-semibold text-slate-900 dark:text-white mt-4 empty:hidden; }
+}

@@ -3,7 +3,8 @@
 The website (static HTML/CSS/JS). It talks to the separate backend API (`Scribd-DL` repo).
 
 ```
-site/       source pages (edit these)
+site/       homepage, images, robots and sitemap (edit these)
+pages/      text of About, Contact, DMCA, Privacy and Terms; they get the homepage's header and footer
 ui-build/   build tools: Tailwind CSS, icon subset, asset hashing, dist builder, local server
 dist/       generated, ready-to-host site (not committed)
 ```
