@@ -1108,6 +1108,9 @@
                     <a href="#how-it-works" class="hover:text-brand-600 transition">Guide</a>
                     <a href="#features" class="hover:text-brand-600 transition">Features</a>
                     <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
+                    <a href="about.html" class="hover:text-brand-600 transition">About</a>
+                    <a href="contact.html" class="hover:text-brand-600 transition">Contact</a>
+                    <a href="dmca.html" class="hover:text-brand-600 transition">DMCA</a>
                     <a href="privacy.html" class="hover:text-brand-600 transition">Privacy Policy</a>
                     <a href="terms.html" class="hover:text-brand-600 transition">Terms of Service</a>
                 </div>
@@ -1329,6 +1332,9 @@
             // Checked first: the server never got an answer from Scribd, so the document itself may be fine.
             if (m.includes('scribd_unreachable')) {
                 return ["Can't reach Scribd", 'The server could not connect to Scribd right now. Check the internet connection (or try a VPN) and try again in a few minutes.'];
+            }
+            if (m.includes('doc_blocked')) {
+                return ['Document not available', 'This document was blocked after a request from its rights holder.'];
             }
             if (m.includes('too_large_for_pdf')) {
                 const nums = (rawMessage || '').match(/(\d+) pages.*?(\d+) pages/);

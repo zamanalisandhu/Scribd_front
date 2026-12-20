@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | ScribeDownloader</title>
+<meta name="description" content="Contact ScribeDownloader: report a problem with a download, ask a question or send a suggestion.">
+<link rel="canonical" href="__SITE_URL__/contact.html">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --line:#e2e8f0; --brand:#2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#020617; --card:#0f172a; --text:#f1f5f9; --muted:#94a3b8; --line:#1e293b; --brand:#60a5fa; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  header { border-bottom:1px solid var(--line); background:var(--card); }
+  .wrap { max-width:760px; margin:0 auto; padding:0 16px; }
+  header .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo { font-weight:800; font-size:20px; color:var(--text); text-decoration:none; }
+  .logo span { color:var(--brand); }
+  header a.back { color:var(--brand); text-decoration:none; font-weight:600; font-size:14px; }
+  main { padding:40px 0 64px; }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 6px; }
+  .updated { color:var(--muted); font-size:14px; margin:0 0 28px; }
+  h2 { font-size:20px; margin:32px 0 8px; }
+  p, li { color:var(--muted); }
+  a { color:var(--brand); }
+  footer { border-top:1px solid var(--line); padding:24px 0; font-size:14px; color:var(--muted); }
+  footer a { display:inline-block; margin-right:16px; }
+  form { margin-top:24px; }
+  label { display:block; font-weight:600; font-size:15px; margin:18px 0 6px; }
+  label.check { display:flex; gap:10px; align-items:flex-start; font-weight:400; color:var(--muted); }
+  label.check input { width:18px; height:18px; margin:5px 0 0; flex:none; }
+  .hint { font-weight:400; color:var(--muted); font-size:14px; }
+  input[type=text], input[type=email], textarea, select { width:100%; padding:11px 12px; font:inherit; color:var(--text); background:var(--card); border:1px solid #94a3b8; border-radius:10px; }
+  input:focus, textarea:focus, select:focus, button:focus-visible { outline:2px solid var(--brand); outline-offset:1px; }
+  button { margin-top:22px; padding:12px 22px; font:inherit; font-weight:700; color:#fff; background:#2563eb; border:0; border-radius:10px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .trap { position:absolute; left:-9999px; }
+  .status { margin-top:16px; color:var(--text); font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="./">Scribe<span>Downloader</span></a><a class="back" href="./">&larr; Home</a></div></header>
+<main><div class="wrap">
+<h1>Contact us</h1>
+<p class="updated">Problems, questions and suggestions</p>
+<p>If a download failed, include the Scribd link and the format you chose. To report copyright infringement, please use the <a href="dmca.html">DMCA page</a> instead.</p>
+<form action="https://formspree.io/f/moewkejj" method="POST">
+<input type="hidden" name="_subject" value="ScribeDownloader: contact message">
+<input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label for="name">Your name <span class="hint">(optional)</span></label>
+<input type="text" id="name" name="name" autocomplete="name" maxlength="100">
+<label for="email">Your email <span class="hint">(so we can reply)</span></label>
+<input type="email" id="email" name="email" autocomplete="email" required>
+<label for="topic">Topic</label>
+<select id="topic" name="topic"><option>Download problem</option><option>Question</option><option>Suggestion</option><option>Other</option></select>
+<label for="message">Message</label>
+<textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
+<button type="submit">Send message</button>
+</form>
+<p class="status" role="status"></p>
+<p class="hint">Your message is delivered by Formspree. See the <a href="privacy.html">Privacy Policy</a>.</p>
+</div></main>
+<footer><div class="wrap"><a href="./">Scribd Downloader</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="dmca.html">DMCA</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><br>ScribeDownloader is not affiliated with Scribd, Inc.</div></footer>
+<script>
+(function () {
+  var form = document.querySelector('form'), status = document.querySelector('.status'), button = form.querySelector('button');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    button.disabled = true;
+    status.textContent = 'Sending...';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).then(function (r) {
+      if (!r.ok) { form.submit(); return; } // the form service shows its own check or error page
+      form.hidden = true;
+      status.textContent = 'Thank you. Your message has been sent.';
+    }).catch(function () {
+      status.textContent = 'The message could not be sent. Check your connection and try again.';
+      button.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>

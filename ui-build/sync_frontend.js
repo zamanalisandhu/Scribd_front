@@ -15,7 +15,7 @@ const backendUrl = (process.env.BACKEND_URL || '').replace(/\/+$/, '');
 fs.rmSync(dst, { recursive: true, force: true });
 fs.cpSync(src, dst, { recursive: true });
 
-for (const name of ['index.html', 'privacy.html', 'terms.html', 'robots.txt', 'sitemap.xml']) {
+for (const name of fs.readdirSync(dst).filter((f) => /\.(html|txt|xml)$/.test(f))) {
   const file = path.join(dst, name);
   if (!fs.existsSync(file)) continue;
   let text = fs.readFileSync(file, 'utf8').split('__SITE_URL__').join(siteUrl);
