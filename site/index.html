@@ -185,7 +185,7 @@
     <!-- Apply saved/system dark mode before first paint (no white flash) -->
     <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
     <!-- Prebuilt Tailwind CSS (build: see scribd-downloader-java/ui-build) -->
-    <link rel="stylesheet" href="assets/app.css?v=a8ddbb682f">
+    <link rel="stylesheet" href="assets/app.css?v=ef10e2d66a">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -263,6 +263,7 @@
                 <a href="#formats" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Formats</a>
                 <a href="#guide" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Help</a>
                 <a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">FAQ</a>
+                <a href="contact.html" class="hidden xl:inline hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
             </nav>
 
             <!-- Actions (Theme Toggle & CTA) -->
@@ -294,6 +295,8 @@
             <a href="#formats" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Formats</a>
             <a href="#guide" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Help</a>
             <a href="#faq" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">FAQ</a>
+            <a href="about.html" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">About</a>
+            <a href="contact.html" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Contact</a>
             <a href="#downloader" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand-600 text-white font-semibold text-sm">
                 <i data-lucide="download" class="w-4 h-4"></i>
                 <span>Get Started</span>
@@ -1089,38 +1092,54 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800/80 py-12 text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800/80 pt-12 pb-8 text-slate-600 dark:text-slate-400">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-slate-100 dark:border-slate-800/80">
-                
-                <!-- Logo & Short Bio -->
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white font-bold">
-                        <i data-lucide="file-down" class="w-4 h-4"></i>
-                    </div>
-                    <span class="font-bold text-slate-800 dark:text-slate-200 text-base">ScribeDownloader</span>
-                    <span class="text-xs text-slate-400">© 2026. All rights reserved.</span>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-10 pb-10">
+
+                <!-- Logo & short description -->
+                <div class="col-span-2">
+                    <a href="/" aria-label="ScribeDownloader home" class="inline-flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-lg bg-gradient-to-tr from-brand-600 to-indigo-600 flex items-center justify-center text-white">
+                            <i data-lucide="file-down" class="w-5 h-5"></i>
+                        </span>
+                        <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">Scribe<span class="text-brand-600 dark:text-brand-400">Downloader</span></span>
+                    </a>
+                    <p class="mt-3 text-sm leading-relaxed max-w-xs">Free online tool to save public Scribd documents as PDF, Word or TXT. No login needed.</p>
                 </div>
 
-                <!-- Footer Navigation -->
-                <div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm whitespace-nowrap">
-                    <a href="#downloader" class="hover:text-brand-600 transition">Downloader</a>
-                    <a href="#how-it-works" class="hover:text-brand-600 transition">Guide</a>
-                    <a href="#features" class="hover:text-brand-600 transition">Features</a>
-                    <a href="#faq" class="hover:text-brand-600 transition">FAQ</a>
-                    <a href="about.html" class="hover:text-brand-600 transition">About</a>
-                    <a href="contact.html" class="hover:text-brand-600 transition">Contact</a>
-                    <a href="dmca.html" class="hover:text-brand-600 transition">DMCA</a>
-                    <a href="privacy.html" class="hover:text-brand-600 transition">Privacy Policy</a>
-                    <a href="terms.html" class="hover:text-brand-600 transition">Terms of Service</a>
-                </div>
+                <!-- Footer navigation -->
+                <nav aria-label="Tool">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Tool</h2>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="#downloader" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Downloader</a></li>
+                        <li><a href="#how-it-works" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">How It Works</a></li>
+                        <li><a href="#features" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Features</a></li>
+                        <li><a href="#faq" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">FAQ</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Company">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Company</h2>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="about.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a></li>
+                        <li><a href="contact.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Legal">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Legal</h2>
+                    <ul class="space-y-1 text-sm">
+                        <li><a href="privacy.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="terms.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Terms of Use</a></li>
+                        <li><a href="dmca.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">DMCA</a></li>
+                    </ul>
+                </nav>
             </div>
 
-            <!-- Legal Disclaimer -->
-            <div class="pt-6 text-center text-[11px] text-slate-400 leading-relaxed max-w-3xl mx-auto">
+            <!-- Legal disclaimer & copyright -->
+            <div class="pt-6 border-t border-slate-200 dark:border-slate-800/80 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
                 <p>
                     <strong>Disclaimer:</strong> ScribeDownloader is an independent web utility created solely for personal educational and study purposes. This tool is not affiliated with, endorsed by, or sponsored by Scribd Inc. All trademarks, service marks, trade names, and product names belong to their respective owners. Users are solely responsible for ensuring compliance with applicable copyright laws and document terms of use.
                 </p>
+                <p class="mt-4 pr-14">© 2026 ScribeDownloader. All rights reserved.</p>
             </div>
         </div>
     </footer>
