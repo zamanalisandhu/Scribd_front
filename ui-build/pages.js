@@ -70,7 +70,7 @@ function buildPages(index) {
     <meta name="theme-color" content="#2563eb">
     ${icon}
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ScribeDownloader">
+    <meta property="og:site_name" content="ScribeSaver">
     <meta property="og:url" content="__SITE_URL__/${name}">
     <meta property="og:title" content="${p.title}">
     <meta property="og:description" content="${p.description}">
