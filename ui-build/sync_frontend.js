@@ -8,9 +8,8 @@ const { buildPages } = require('./pages');
 
 const src = path.resolve(__dirname, '../site');
 const dst = path.resolve(__dirname, '../dist');
-// On Vercel, SITE_URL falls back to the project's production address.
-const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : '';
-const siteUrl = (process.env.SITE_URL || vercelUrl).replace(/\/+$/, '');
+// On Vercel, SITE_URL falls back to the site's own domain.
+const siteUrl = (process.env.SITE_URL || (process.env.VERCEL ? 'https://scribesaver.com' : '')).replace(/\/+$/, '');
 const backendUrl = (process.env.BACKEND_URL || '').replace(/\/+$/, '');
 
 fs.rmSync(dst, { recursive: true, force: true });
