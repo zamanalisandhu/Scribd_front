@@ -43,12 +43,12 @@ function buildPages(index) {
     return index.slice(a, b + to.length);
   };
   // Section links on the homepage menu and footer must lead back to the homepage
-  const toHome = (html) => html.replace(/href="#([\w-]+)"/g, 'href="./#$1"');
-  const icon = cut('<link rel="icon"', '>');
+  const toHome = (html) => html.replace(/href="#([\w-]+)"/g, 'href="/#$1"');
+  const icon = cut('<!-- Site icons -->', '<!-- /Site icons -->');
   const styles = cut('<!-- Apply saved/system dark mode', '</head>');
   const top = toHome(cut('<body', '</header>'));
   const footer = toHome(cut('<!-- Footer -->', '</footer>'));
-  const icons = cut('<script src="assets/icons.js', '</script>');
+  const icons = cut('<script src="/assets/icons.js', '</script>');
   const backToTop = cut('<!-- Back to top:', '</body>');
 
   const out = {};
@@ -58,6 +58,30 @@ function buildPages(index) {
     if (!m) throw new Error(`pages/${name}: settings comment missing`);
     const p = JSON.parse(m[1]);
     const body = text.slice(m[0].length).trim();
+    const slug = name.replace(/\.html$/, '');
+    const url = `__SITE_URL__/${slug}`;
+    const crumb = p.title.split(' | ')[0];
+    const schema = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': { about: 'AboutPage', contact: 'ContactPage' }[slug] || 'WebPage',
+          '@id': `${url}#webpage`,
+          url,
+          name: crumb,
+          description: p.description,
+          inLanguage: 'en',
+          isPartOf: { '@type': 'WebSite', '@id': '__SITE_URL__/#website', url: '__SITE_URL__/', name: 'ScribeSaver' },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: '__SITE_URL__/' },
+            { '@type': 'ListItem', position: 2, name: crumb, item: url },
+          ],
+        },
+      ],
+    }, null, 2);
     out[name] = `<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -65,17 +89,22 @@ function buildPages(index) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${p.title}</title>
     <meta name="description" content="${p.description}">
-    <link rel="canonical" href="__SITE_URL__/${name}">
-    <meta name="robots" content="index, follow">
+    ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">
+    <meta name="robots" content="index, follow, max-image-preview:large">`}
     <meta name="theme-color" content="#2563eb">
     ${icon}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ScribeSaver">
-    <meta property="og:url" content="__SITE_URL__/${name}">
+    <meta property="og:url" content="${url}">
     <meta property="og:title" content="${p.title}">
     <meta property="og:description" content="${p.description}">
+    <meta property="og:locale" content="en_US">
     <meta property="og:image" content="__SITE_URL__/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ScribeSaver - Free Scribd Downloader to PDF, Word and TXT">
     <meta name="twitter:card" content="summary_large_image">
+    ${p.noindex ? '' : `<script type="application/ld+json">\n${schema}\n    </script>`}
     ${styles}
 ${top}
 

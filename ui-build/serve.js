@@ -14,10 +14,15 @@ const types = {
 http.createServer((req, res) => {
   let rel = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (rel.endsWith('/')) rel += 'index.html';
-  const file = path.join(root, rel);
+  if (rel.endsWith('.html') && !rel.endsWith('/index.html')) {
+    res.writeHead(308, { Location: rel.slice(0, -5) });
+    return res.end();
+  }
+  let file = path.join(root, rel);
+  if (!fs.existsSync(file) && fs.existsSync(file + '.html')) file += '.html';
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
-    res.writeHead(404, { 'Content-Type': 'text/plain' });
-    return res.end('Not found');
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+    return res.end(fs.readFileSync(path.join(root, '404.html')));
   }
   res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
   fs.createReadStream(file).pipe(res);

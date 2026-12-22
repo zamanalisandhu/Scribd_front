@@ -3,25 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scribd Downloader - Free Scribd to PDF, Word & TXT | ScribeSaver</title>
+    <title>Scribd Downloader - Free Scribd to PDF, Word &amp; TXT | ScribeSaver</title>
     <meta name="description" content="Free Scribd downloader: paste any public Scribd link and download documents and books as PDF, Word or TXT. No login, original fonts, Hindi &amp; Urdu.">
     <link rel="canonical" href="__SITE_URL__/">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="google-site-verification" content="r71X96szVw-2DUftM6thw_xXW8WTy_ZMVzhXxQjF6Gg">
     <meta name="theme-color" content="#2563eb">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233455e8'/%3E%3Cpath d='M19 7h-7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V11z M18 7v4a1 1 0 0 0 1 1h4 M16 21v-6 M13.5 18.5 16 21l2.5-2.5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- Site icons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <!-- /Site icons -->
     <!-- Open Graph / social sharing -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ScribeSaver">
+    <meta property="og:locale" content="en_US">
     <meta property="og:url" content="__SITE_URL__/">
-    <meta property="og:title" content="Scribd Downloader - Free Scribd to PDF, Word & TXT | ScribeSaver">
+    <meta property="og:title" content="Scribd Downloader - Free Scribd to PDF, Word &amp; TXT | ScribeSaver">
     <meta property="og:description" content="Free Scribd downloader: paste any public Scribd link and download documents and books as PDF, Word or TXT. No login, original fonts, Hindi &amp; Urdu.">
     <meta property="og:image" content="__SITE_URL__/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="ScribeSaver - Free Scribd Downloader to PDF, Word and TXT">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Scribd Downloader - Free Scribd to PDF, Word & TXT | ScribeSaver">
+    <meta name="twitter:title" content="Scribd Downloader - Free Scribd to PDF, Word &amp; TXT | ScribeSaver">
     <meta name="twitter:description" content="Free Scribd downloader: paste any public Scribd link and download documents and books as PDF, Word or TXT. No login, original fonts, Hindi &amp; Urdu.">
     <meta name="twitter:image" content="__SITE_URL__/og-image.png">
     <script type="application/ld+json">
@@ -34,14 +40,22 @@
       "url": "__SITE_URL__/",
       "name": "ScribeSaver",
       "alternateName": "ScribeSaver - Free Scribd Downloader",
-      "inLanguage": "en"
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "__SITE_URL__/#organization"
+      }
     },
     {
       "@type": "Organization",
       "@id": "__SITE_URL__/#organization",
       "name": "ScribeSaver",
       "url": "__SITE_URL__/",
-      "logo": "__SITE_URL__/og-image.png"
+      "logo": {
+        "@type": "ImageObject",
+        "url": "__SITE_URL__/icon-512.png",
+        "width": 512,
+        "height": 512
+      }
     },
     {
       "@type": "WebApplication",
@@ -186,7 +200,7 @@
     <!-- Apply saved/system dark mode before first paint (no white flash) -->
     <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
     <!-- Prebuilt Tailwind CSS (build: see scribd-downloader-java/ui-build) -->
-    <link rel="stylesheet" href="assets/app.css?v=ef10e2d66a">
+    <link rel="stylesheet" href="/assets/app.css?v=ef10e2d66a">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -264,7 +278,7 @@
                 <a href="#formats" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Formats</a>
                 <a href="#guide" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Help</a>
                 <a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">FAQ</a>
-                <a href="contact.html" class="hidden xl:inline hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+                <a href="/contact" class="hidden xl:inline hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
             </nav>
 
             <!-- Actions (Theme Toggle & CTA) -->
@@ -296,8 +310,8 @@
             <a href="#formats" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Formats</a>
             <a href="#guide" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Help</a>
             <a href="#faq" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">FAQ</a>
-            <a href="about.html" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">About</a>
-            <a href="contact.html" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Contact</a>
+            <a href="/about" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">About</a>
+            <a href="/contact" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Contact</a>
             <a href="#downloader" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand-600 text-white font-semibold text-sm">
                 <i data-lucide="download" class="w-4 h-4"></i>
                 <span>Get Started</span>
@@ -446,7 +460,7 @@
                             
                             <!-- Real Thumbnail from Scribd -->
                             <div class="relative w-28 h-36 sm:w-32 sm:h-44 bg-slate-100 dark:bg-slate-800 rounded-lg shadow-md border border-slate-200 dark:border-slate-700 flex-shrink-0 overflow-hidden flex items-center justify-center">
-                                <img id="resThumbnail" src="" alt="Scribd Document Cover" class="w-full h-full object-cover hidden" onerror="this.classList.add('hidden'); document.getElementById('resThumbnailFallback').classList.remove('hidden');">
+                                <img id="resThumbnail" alt="Scribd Document Cover" class="w-full h-full object-cover hidden" onerror="this.classList.add('hidden'); document.getElementById('resThumbnailFallback').classList.remove('hidden');">
                                 <div id="resThumbnailFallback" class="w-full h-full flex flex-col justify-between p-2.5 bg-white dark:bg-slate-800">
                                     <div class="space-y-1.5 opacity-60">
                                         <div class="h-2 w-3/4 bg-brand-500 rounded"></div>
@@ -670,7 +684,7 @@
                         <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4">
                             <i data-lucide="layers" class="w-5 h-5"></i>
                         </div>
-                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">Real Document, Page by Page</h4>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">Real Document, Page by Page</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                             Every page is rebuilt with its real text, fonts and layout instead of screenshots. Most documents are ready in 1 to 3 minutes; larger books and busy times take longer.
                         </p>
@@ -681,7 +695,7 @@
                         <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
                             <i data-lucide="shield-check" class="w-5 h-5"></i>
                         </div>
-                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">No Account or Credit Card</h4>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">No Account or Credit Card</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                             No registration, login, or subscription is ever requested. Completely free without hidden trial traps or popups.
                         </p>
@@ -692,7 +706,7 @@
                         <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-4">
                             <i data-lucide="file-check" class="w-5 h-5"></i>
                         </div>
-                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">Original High Fidelity</h4>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">Original High Fidelity</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                             Retains crystal clear fonts, high-definition figures, graphs, mathematical equations, and intact vector formatting.
                         </p>
@@ -703,7 +717,7 @@
                         <div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
                             <i data-lucide="smartphone" class="w-5 h-5"></i>
                         </div>
-                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">Works on All Devices</h4>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">Works on All Devices</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                             Fully responsive on iOS Safari, Android Chrome, Windows, macOS, and Linux without any software installation.
                         </p>
@@ -714,7 +728,7 @@
                         <div class="w-10 h-10 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-4">
                             <i data-lucide="lock" class="w-5 h-5"></i>
                         </div>
-                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">Privacy First</h4>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">Privacy First</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                             No login needed. Generated files are kept only briefly for faster repeat downloads and are deleted automatically within 24 hours. Delivered securely to your browser.
                         </p>
@@ -725,7 +739,7 @@
                         <div class="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
                             <i data-lucide="infinity" class="w-5 h-5"></i>
                         </div>
-                        <h4 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">No Daily Quotas</h4>
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1.5">No Daily Quotas</h3>
                         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                             No accounts, credits or daily caps. When many people download at once, your file waits briefly in line and the page shows your place.
                         </p>
@@ -824,8 +838,8 @@
 
                 <div>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Is It Safe to Use a Scribd Downloader?</h2>
-                    <p class="mt-3 text-slate-600 dark:text-slate-400 leading-relaxed">ScribeSaver runs entirely in your browser: there is no software, browser extension or app to install, and you never enter a password. Files are created on our server only to send them to you and are <strong>deleted automatically within 24 hours</strong>. Read our <a href="privacy.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">privacy policy</a> for details.</p>
-                    <p class="mt-3 text-slate-600 dark:text-slate-400 leading-relaxed">Please only download documents you have the right to access, and respect the copyright of authors and publishers. ScribeSaver is an independent tool and is not affiliated with, endorsed by, or connected to Scribd, Inc. See our <a href="terms.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">terms of use</a>.</p>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400 leading-relaxed">ScribeSaver runs entirely in your browser: there is no software, browser extension or app to install, and you never enter a password. Files are created on our server only to send them to you and are <strong>deleted automatically within 24 hours</strong>. Read our <a href="/privacy" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">privacy policy</a> for details.</p>
+                    <p class="mt-3 text-slate-600 dark:text-slate-400 leading-relaxed">Please only download documents you have the right to access, and respect the copyright of authors and publishers. ScribeSaver is an independent tool and is not affiliated with, endorsed by, or connected to Scribd, Inc. See our <a href="/terms" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">terms of use</a>.</p>
                 </div>
             </div>
         </section>
@@ -1064,7 +1078,7 @@
 
                         <!-- Active Page Image Render -->
                         <div class="relative w-full rounded-lg border border-slate-200 overflow-hidden shadow-sm bg-slate-50 min-h-[300px] flex items-center justify-center">
-                            <img id="modalCurrentPageImg" src="" alt="Original Scribd Page" class="w-full h-auto object-contain hidden" onload="this.classList.remove('hidden'); document.getElementById('modalPageLoading').classList.add('hidden');" onerror="if (this.src.endsWith('.jpg')) { this.src = this.src.replace('.jpg', '.png'); } else if (this.src.endsWith('.png')) { this.src = this.src.replace('.png', '.webp'); }">
+                            <img id="modalCurrentPageImg" alt="Original Scribd Page" class="w-full h-auto object-contain hidden" onload="this.classList.remove('hidden'); document.getElementById('modalPageLoading').classList.add('hidden');" onerror="if (this.src.endsWith('.jpg')) { this.src = this.src.replace('.jpg', '.png'); } else if (this.src.endsWith('.png')) { this.src = this.src.replace('.png', '.webp'); }">
                             <div id="modalPageLoading" class="text-xs text-slate-400 p-12 flex flex-col items-center gap-2">
                                 <i data-lucide="loader" class="w-6 h-6 animate-spin text-brand-600"></i>
                                 <span id="modalPageLoadingText">Loading original page content...</span>
@@ -1110,7 +1124,7 @@
 
                 <!-- Footer navigation -->
                 <nav aria-label="Tool">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Tool</h2>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Tool</p>
                     <ul class="space-y-1 text-sm">
                         <li><a href="#downloader" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Downloader</a></li>
                         <li><a href="#how-it-works" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">How It Works</a></li>
@@ -1119,18 +1133,18 @@
                     </ul>
                 </nav>
                 <nav aria-label="Company">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Company</h2>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Company</p>
                     <ul class="space-y-1 text-sm">
-                        <li><a href="about.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a></li>
-                        <li><a href="contact.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a></li>
+                        <li><a href="/about" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a></li>
+                        <li><a href="/contact" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a></li>
                     </ul>
                 </nav>
                 <nav aria-label="Legal">
-                    <h2 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Legal</h2>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Legal</p>
                     <ul class="space-y-1 text-sm">
-                        <li><a href="privacy.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Privacy Policy</a></li>
-                        <li><a href="terms.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Terms of Use</a></li>
-                        <li><a href="dmca.html" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">DMCA</a></li>
+                        <li><a href="/privacy" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="/terms" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Terms of Use</a></li>
+                        <li><a href="/dmca" class="inline-block py-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">DMCA</a></li>
                     </ul>
                 </nav>
             </div>
@@ -1146,7 +1160,7 @@
     </footer>
 
     <!-- Icons used on this page (subset of Lucide, MIT) -->
-    <script src="assets/icons.js?v=6488beb81c"></script>
+    <script src="/assets/icons.js?v=6488beb81c"></script>
     <!-- Interactive Scripts -->
     <script>
         // Backend address. Empty = the same server that serves this page (the normal setup).
