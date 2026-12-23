@@ -18,7 +18,8 @@ SITE_URL=https://yourdomain.com BACKEND_URL=https://api.yourdomain.com npm run b
 ```
 
 - `SITE_URL`: public address of this site (canonical, Open Graph, sitemap links). Empty = relative links.
-- `BACKEND_URL`: address of the backend API. Empty = same host.
+- `BACKEND_URL`: address of the backend API. Empty = same host. The live site uses `https://dl.scribesaver.com`,
+  a custom domain on the Render service, so browsers show our own name for downloads.
 
 `npm run build` rebuilds the CSS and icons, versions the assets and writes `dist/`.
 To only refresh `dist/` after an address change: `npm run dist`.
