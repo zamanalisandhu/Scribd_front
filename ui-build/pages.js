@@ -1,6 +1,8 @@
 // Builds the text pages (About, Contact, DMCA, Privacy, Terms) from ../pages/*.html.
 // Head, header, footer and back-to-top button are taken from site/index.html, so these pages always
 // look like the homepage. Each page file starts with a JSON comment: title, description, badge, heading, lead.
+// With "tool": true the page also gets the homepage's downloader box and script, and "faq" ([question, answer]
+// pairs) becomes both the visible FAQ and its schema.
 const fs = require('fs');
 const path = require('path');
 
@@ -44,12 +46,72 @@ function buildPages(index) {
   };
   // Section links on the homepage menu and footer must lead back to the homepage
   const toHome = (html) => html.replace(/href="#([\w-]+)"/g, 'href="/#$1"');
+  const toTool = (html) => html.replace(/href="#(?!downloader")([\w-]+)"/g, 'href="/#$1"');
+  const swap = (html, re, to) => {
+    if (!re.test(html)) throw new Error(`index.html: ${re} not found`);
+    return html.replace(re, () => to);
+  };
   const icon = cut('<!-- Site icons -->', '<!-- /Site icons -->');
   const styles = cut('<!-- Apply saved/system dark mode', '</head>');
-  const top = toHome(cut('<body', '</header>'));
-  const footer = toHome(cut('<!-- Footer -->', '</footer>'));
+  const header = cut('<body', '</header>');
+  const foot = cut('<!-- Footer -->', '</footer>');
+  const downloader = cut('<section id="downloader"', '</section>');
+  const preview = cut('<!-- Interactive In-Page Document Preview Modal -->', '</main>').replace(/<\/main>$/, '');
+  const toolScript = cut('<!-- Interactive Scripts -->', '</script>');
   const icons = cut('<script src="/assets/icons.js', '</script>');
   const backToTop = cut('<!-- Back to top:', '</body>');
+
+  const textMain = (p, heading, body) => `    <main class="flex-1">
+        <section class="pt-12 pb-20 md:pt-16 md:pb-28">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-100/80 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800/60 text-brand-700 dark:text-brand-300 text-xs font-semibold uppercase tracking-wider mb-6 animate-fade-in">
+                        <span>${p.badge}</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-5">${heading}</h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">${p.lead}</p>
+                </div>
+                <div class="page-body bg-white dark:bg-slate-900 rounded-2xl shadow-xl shadow-slate-200/60 dark:shadow-black/50 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-10">
+${body}
+                </div>
+            </div>
+        </section>
+    </main>`;
+
+  const faqItem = ([q, a]) => `
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm">
+                        <button class="faq-btn w-full px-6 py-4 text-left flex items-center justify-between font-semibold text-slate-900 dark:text-white focus:outline-none">
+                            <span>${q}</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 dark:text-slate-400 transition-transform duration-200 flex-shrink-0"></i>
+                        </button>
+                        <div class="faq-content hidden px-6 pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed border-t border-slate-100 dark:border-slate-800/60 pt-3">${a}</div>
+                    </div>`;
+
+  // The homepage's downloader box under this page's own heading, then the page text and its FAQ
+  const toolMain = (p, heading, body) => {
+    let box = swap(downloader, /(?<=animate-ping"><\/span>\s*<span>)[^<]*/, p.badge);
+    box = swap(box, /(?<=<h1[^>]*>)[\s\S]*?(?=<\/h1>)/, heading);
+    box = swap(box, /(?<=<\/h1>[\s\S]*?<p[^>]*>)[\s\S]*?(?=<\/p>)/, p.lead);
+    return `    <main class="flex-1">
+        ${box}
+
+        <section class="py-16 bg-slate-100/60 dark:bg-slate-900/40 border-y border-slate-200/80 dark:border-slate-800/80">
+            <div class="page-body max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+${body}
+            </div>
+        </section>
+
+        <section id="faq" class="py-16">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white text-center mb-10">${p.title.split(' - ')[0]}: questions and answers</h2>
+                <div class="space-y-4">${p.faq.map(faqItem).join('')}
+                </div>
+            </div>
+        </section>
+
+        ${preview}
+    </main>`;
+  };
 
   const out = {};
   for (const name of fs.readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
@@ -60,7 +122,10 @@ function buildPages(index) {
     const body = text.slice(m[0].length).trim();
     const slug = name.replace(/\.html$/, '');
     const url = `__SITE_URL__/${slug}`;
-    const crumb = p.title.split(' | ')[0];
+    const crumb = p.title.split(p.tool ? ' - ' : ' | ')[0];
+    const links = p.tool ? toTool : toHome;
+    const heading = p.heading.replace(/\*(.+?)\*/, '<span class="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">$1</span>');
+    const main = p.tool ? toolMain(p, heading, body) : textMain(p, heading, body);
     const schema = JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
@@ -80,6 +145,11 @@ function buildPages(index) {
             { '@type': 'ListItem', position: 2, name: crumb, item: url },
           ],
         },
+        ...(p.faq ? [{
+          '@type': 'FAQPage',
+          '@id': `${url}#faq`,
+          mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+        }] : []),
       ],
     }, null, 2);
     out[name] = `<!DOCTYPE html>
@@ -106,29 +176,14 @@ function buildPages(index) {
     <meta name="twitter:card" content="summary_large_image">
     ${p.noindex ? '' : `<script type="application/ld+json">\n${schema}\n    </script>`}
     ${styles}
-${top}
+${links(header)}
 
-    <main class="flex-1">
-        <section class="pt-12 pb-20 md:pt-16 md:pb-28">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-100/80 dark:bg-brand-950/70 border border-brand-200 dark:border-brand-800/60 text-brand-700 dark:text-brand-300 text-xs font-semibold uppercase tracking-wider mb-6 animate-fade-in">
-                        <span>${p.badge}</span>
-                    </div>
-                    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15] mb-5">${p.heading.replace(/\*(.+?)\*/, '<span class="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">$1</span>')}</h1>
-                    <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">${p.lead}</p>
-                </div>
-                <div class="page-body bg-white dark:bg-slate-900 rounded-2xl shadow-xl shadow-slate-200/60 dark:shadow-black/50 border border-slate-200/90 dark:border-slate-800 p-5 sm:p-10">
-${body}
-                </div>
-            </div>
-        </section>
-    </main>
+${main}
 
-    ${footer}
+    ${links(foot)}
 
     ${icons}
-    ${SCRIPT}
+    ${p.tool ? toolScript : SCRIPT}
     ${backToTop}
 </html>
 `;

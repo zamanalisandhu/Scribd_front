@@ -22,9 +22,7 @@ for (const name of fs.readdirSync(dst).filter((f) => /\.(html|txt|xml)$/.test(f)
   const file = path.join(dst, name);
   if (!fs.existsSync(file)) continue;
   let text = fs.readFileSync(file, 'utf8').split('__SITE_URL__').join(siteUrl);
-  if (name === 'index.html') {
-    text = text.replace("const BACKEND_URL = '';", `const BACKEND_URL = '${backendUrl}';`);
-  }
+  text = text.replace("const BACKEND_URL = '';", `const BACKEND_URL = '${backendUrl}';`);
   fs.writeFileSync(file, text);
 }
 
