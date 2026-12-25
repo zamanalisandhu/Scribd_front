@@ -200,7 +200,7 @@
     <!-- Apply saved/system dark mode before first paint (no white flash) -->
     <script>try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
     <!-- Prebuilt Tailwind CSS (build: see scribd-downloader-java/ui-build) -->
-    <link rel="stylesheet" href="/assets/app.css?v=330d9fa078">
+    <link rel="stylesheet" href="/assets/app.css?v=9d0ea88050">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -273,12 +273,12 @@
             <!-- Desktop Nav Links -->
             <nav class="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">
                 <a href="#downloader" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Downloader</a>
+                <a href="/scribd-to-pdf" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Scribd to PDF</a>
                 <a href="#how-it-works" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">How It Works</a>
-                <a href="#features" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Features</a>
-                <a href="#formats" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Formats</a>
-                <a href="#guide" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Help</a>
+                <a href="#features" class="hidden xl:inline hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Features</a>
                 <a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">FAQ</a>
-                <a href="/contact" class="hidden xl:inline hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
+                <a href="/about" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">About</a>
+                <a href="/contact" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Contact</a>
             </nav>
 
             <!-- Actions (Theme Toggle & CTA) -->
@@ -305,10 +305,9 @@
         <!-- Mobile Drawer Menu -->
         <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-3">
             <a href="#downloader" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Downloader</a>
+            <a href="/scribd-to-pdf" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Scribd to PDF</a>
             <a href="#how-it-works" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">How It Works</a>
             <a href="#features" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Features</a>
-            <a href="#formats" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Formats</a>
-            <a href="#guide" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Help</a>
             <a href="#faq" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">FAQ</a>
             <a href="/about" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">About</a>
             <a href="/contact" class="block text-slate-700 dark:text-slate-200 hover:text-brand-600 font-medium py-1">Contact</a>
@@ -339,7 +338,7 @@
 
                 <!-- Subtitle -->
                 <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-                    Paste any public Scribd link to download documents, books, research papers and slides as PDF, Word (DOCX) or TXT. No login, original fonts kept, and Hindi &amp; Urdu documents supported.
+                    Paste any public Scribd link to download documents, books, research papers and slides online as PDF, Word (DOCX) or TXT. No login, original fonts kept, and Hindi &amp; Urdu documents supported.
                 </p>
 
                 <!-- Downloader Box Card -->
@@ -486,8 +485,7 @@
                                     <span class="text-xs text-slate-500 dark:text-slate-400">ID: <span id="resDocId" class="font-mono"></span></span>
                                 </div>
 
-                                <h3 id="resTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white line-clamp-2">
-                                </h3>
+                                <p id="resTitle" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white line-clamp-2"></p>
 
                                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-slate-500 dark:text-slate-400 py-1">
                                     <div class="flex items-center gap-1.5">
@@ -671,7 +669,7 @@
                 <div class="text-center max-w-2xl mx-auto mb-16">
                     <span class="text-xs uppercase font-bold text-brand-600 dark:text-brand-400 tracking-wider">Unmatched Performance</span>
                     <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2 mb-4">
-                        Why Choose ScribeSaver?
+                        Why Use This Scribd Downloader?
                     </h2>
                     <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base">
                         Engineered to be fast, reliable, and completely private. Enjoy unrestricted access to knowledge.

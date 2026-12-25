@@ -46,7 +46,8 @@ function buildPages(index) {
   };
   // Section links on the homepage menu and footer must lead back to the homepage
   const toHome = (html) => html.replace(/href="#([\w-]+)"/g, 'href="/#$1"');
-  const toTool = (html) => html.replace(/href="#(?!downloader")([\w-]+)"/g, 'href="/#$1"');
+  // A tool page has its own downloader box, but its "Downloader" menu link still means the homepage
+  const toTool = (html) => html.replace(/href="#downloader"([^>]*>Downloader<)/g, 'href="/"$1').replace(/href="#(?!downloader")([\w-]+)"/g, 'href="/#$1"');
   const swap = (html, re, to) => {
     if (!re.test(html)) throw new Error(`index.html: ${re} not found`);
     return html.replace(re, () => to);
@@ -123,7 +124,7 @@ ${body}
     const slug = name.replace(/\.html$/, '');
     const url = `__SITE_URL__/${slug}`;
     const crumb = p.title.split(p.tool ? ' - ' : ' | ')[0];
-    const links = p.tool ? toTool : toHome;
+    const links = (html) => (p.tool ? toTool : toHome)(html).split(`href="/${slug}"`).join(`href="/${slug}" aria-current="page"`);
     const heading = p.heading.replace(/\*(.+?)\*/, '<span class="bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">$1</span>');
     const main = p.tool ? toolMain(p, heading, body) : textMain(p, heading, body);
     const schema = JSON.stringify({

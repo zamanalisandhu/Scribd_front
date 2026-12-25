@@ -4,6 +4,7 @@
 
 /* Text and forms on the pages built from ../pages (see pages.js) */
 @layer components {
+  header a[aria-current=page] { @apply text-brand-600 dark:text-brand-400; }
   .page-body > :first-child { @apply mt-0; }
   .page-body > :last-child { @apply mb-0; }
   .page-body h2 { @apply text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-9 mb-3; }
